@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="MysteryDetective.Bench/MysteryDetective.Bench.csproj" />
+  <Project Path="MysteryDetective.Core/MysteryDetective.Core.csproj" />
+  <Project Path="MysteryDetective.Engine/MysteryDetective.Engine.csproj" />
+  <Project Path="MysteryDetective.Tests/MysteryDetective.Tests.csproj" />
+  <Project Path="MysteryDetective.UI/MysteryDetective.UI.csproj" />
+</Solution>
