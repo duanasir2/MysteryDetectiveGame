@@ -1,0 +1,44 @@
+﻿{
+	"rooms": [
+		{
+			"id": "R01",
+			"name": "Entrance Hall",
+			"connections": [ "R02", "R03" ]
+		},
+		{
+			"id": "R02",
+			"name": "Living Room",
+			"connections": [ "R01", "R04", "R05" ]
+		},
+		{
+			"id": "R03",
+			"name": "Kitchen",
+			"connections": [ "R01", "R05" ]
+		},
+		{
+			"id": "R04",
+			"name": "Library",
+			"connections": [ "R02", "R06" ]
+		},
+		{
+			"id": "R05",
+			"name": "Dining Room",
+			"connections": [ "R02", "R03", "R06" ]
+		},
+		{
+			"id": "R06",
+			"name": "Study Room",
+			"connections": [ "R04", "R05", "R07" ]
+		},
+		{
+			"id": "R07",
+			"name": "Master Bedroom",
+			"connections": [ "R06", "R08" ]
+		},
+		{
+			"id": "R08",
+			"name": "Conservatory",
+			"connections": [ "R07" ]
+		}
+	]
+}

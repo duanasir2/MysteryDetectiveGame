@@ -87,10 +87,15 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Cases\" />
     <Folder Include="Forms\" />
     <Folder Include="Images\" />
     <Folder Include="Sprites\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Cases\mansion.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Cases\case_format.md" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
