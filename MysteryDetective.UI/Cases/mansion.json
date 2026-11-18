@@ -1,44 +1,132 @@
 ﻿{
-	"rooms": [
-		{
-			"id": "R01",
-			"name": "Entrance Hall",
-			"connections": [ "R02", "R03" ]
-		},
-		{
-			"id": "R02",
-			"name": "Living Room",
-			"connections": [ "R01", "R04", "R05" ]
-		},
-		{
-			"id": "R03",
-			"name": "Kitchen",
-			"connections": [ "R01", "R05" ]
-		},
-		{
-			"id": "R04",
-			"name": "Library",
-			"connections": [ "R02", "R06" ]
-		},
-		{
-			"id": "R05",
-			"name": "Dining Room",
-			"connections": [ "R02", "R03", "R06" ]
-		},
-		{
-			"id": "R06",
-			"name": "Study Room",
-			"connections": [ "R04", "R05", "R07" ]
-		},
-		{
-			"id": "R07",
-			"name": "Master Bedroom",
-			"connections": [ "R06", "R08" ]
-		},
-		{
-			"id": "R08",
-			"name": "Conservatory",
-			"connections": [ "R07" ]
-		}
-	]
+  "rooms": [
+    {
+      "id": "R01",
+      "name": "Entrance Hall",
+      "description": "The main entrance of the mansion.",
+      "doors": [
+        {
+          "destinationRoomId": "R02",
+          "travelTime": 2
+        },
+        {
+          "destinationRoomId": "R03",
+          "travelTime": 3
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "name": "Living Room",
+      "description": "A large room with sofas and decorations.",
+      "doors": [
+        {
+          "destinationRoomId": "R01",
+          "travelTime": 2
+        },
+        {
+          "destinationRoomId": "R04",
+          "travelTime": 3
+        },
+        {
+          "destinationRoomId": "R05",
+          "travelTime": 2
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "name": "Kitchen",
+      "description": "The mansion kitchen.",
+      "doors": [
+        {
+          "destinationRoomId": "R01",
+          "travelTime": 3
+        },
+        {
+          "destinationRoomId": "R05",
+          "travelTime": 2
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "name": "Library",
+      "description": "A quiet room filled with books.",
+      "doors": [
+        {
+          "destinationRoomId": "R02",
+          "travelTime": 3
+        },
+        {
+          "destinationRoomId": "R06",
+          "travelTime": 2
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "name": "Dining Room",
+      "description": "The room where guests have dinner.",
+      "doors": [
+        {
+          "destinationRoomId": "R02",
+          "travelTime": 2
+        },
+        {
+          "destinationRoomId": "R03",
+          "travelTime": 2
+        },
+        {
+          "destinationRoomId": "R06",
+          "travelTime": 3
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "name": "Study Room",
+      "description": "A private room used for work.",
+      "doors": [
+        {
+          "destinationRoomId": "R04",
+          "travelTime": 2
+        },
+        {
+          "destinationRoomId": "R05",
+          "travelTime": 3
+        },
+        {
+          "destinationRoomId": "R07",
+          "travelTime": 2
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "name": "Master Bedroom",
+      "description": "The main bedroom of the mansion.",
+      "doors": [
+        {
+          "destinationRoomId": "R06",
+          "travelTime": 2
+        },
+        {
+          "destinationRoomId": "R08",
+          "travelTime": 3
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "name": "Conservatory",
+      "description": "A glass room with plants.",
+      "doors": [
+        {
+          "destinationRoomId": "R07",
+          "travelTime": 3
+        }
+      ]
+    }
+  ]
 }

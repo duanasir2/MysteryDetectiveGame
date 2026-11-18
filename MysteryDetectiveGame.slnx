@@ -1,7 +1,10 @@
 <Solution>
-  <Project Path="MysteryDetective.Bench/MysteryDetective.Bench.csproj" />
-  <Project Path="MysteryDetective.Core/MysteryDetective.Core.csproj" />
-  <Project Path="MysteryDetective.Engine/MysteryDetective.Engine.csproj" />
-  <Project Path="MysteryDetective.Tests/MysteryDetective.Tests.csproj" />
-  <Project Path="MysteryDetective.UI/MysteryDetective.UI.csproj" />
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="MysteryDetective.Bench/MysteryDetective.Bench.csproj" Id="979a6e04-ff97-4641-8a2b-ff8d8eccd8d3" />
+  <Project Path="MysteryDetective.Core/MysteryDetective.Core.csproj" Id="628b0e40-f1b7-4401-922f-6eb922ce1909" />
+  <Project Path="MysteryDetective.Engine/MysteryDetective.Engine.csproj" Id="df9ae7af-a36e-45ed-8c93-05e5e6611a55" />
+  <Project Path="MysteryDetective.Tests/MysteryDetective.Tests.csproj" Id="41647b5e-9810-4f1f-9c4f-8e24665f0c3d" />
+  <Project Path="MysteryDetective.UI/MysteryDetective.UI.csproj" Id="7de0fac0-1f78-470f-bd0a-a57b2e72cec6" />
 </Solution>
