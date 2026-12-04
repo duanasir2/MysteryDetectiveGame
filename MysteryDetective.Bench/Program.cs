@@ -1,15 +1,62 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
+using System;
+using MysteryDetective.Core.DataStructures;
 
 namespace MysteryDetective.Bench
 {
-    internal class Program
+    class Program
     {
         static void Main(string[] args)
         {
+            Graph mansion = new Graph();
+
+            // Add mansion connections
+            mansion.AddEdge("R01", "R02", 2);
+            mansion.AddEdge("R01", "R03", 3);
+            mansion.AddEdge("R02", "R04", 3);
+            mansion.AddEdge("R02", "R05", 2);
+            mansion.AddEdge("R03", "R05", 2);
+            mansion.AddEdge("R04", "R06", 2);
+            mansion.AddEdge("R05", "R06", 3);
+            mansion.AddEdge("R06", "R07", 2);
+            mansion.AddEdge("R07", "R08", 3);
+
+            Console.WriteLine("MYSTERY DETECTIVE GAME");
+            Console.WriteLine("----------------------");
+
+            Console.WriteLine("Total Rooms: " +
+                mansion.GetVertexCount());
+
+            Console.WriteLine();
+
+            Console.WriteLine("All Mansion Rooms:");
+
+            foreach (string room in mansion.GetVertices())
+            {
+                Console.WriteLine(room);
+            }
+
+            Console.WriteLine();
+
+            Console.WriteLine("Neighbours of R01:");
+
+            foreach (Graph.Edge edge in mansion.GetNeighbours("R01"))
+            {
+                Console.WriteLine(
+                    edge.Destination +
+                    " - Travel Time: " +
+                    edge.TravelTime);
+            }
+
+            Console.WriteLine();
+
+            Console.WriteLine("Does R06 exist? " +
+                mansion.ContainsVertex("R06"));
+
+            Console.WriteLine("Does R10 exist? " +
+                mansion.ContainsVertex("R10"));
+
+            Console.ReadKey();
         }
     }
 }

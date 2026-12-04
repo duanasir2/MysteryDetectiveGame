@@ -41,12 +41,14 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Algorithms\BFS.cs" />
+    <Compile Include="Algorithms\DFS.cs" />
+    <Compile Include="Algorithms\Dijkstra.cs" />
     <Compile Include="Class1.cs" />
+    <Compile Include="DataStructures\Graph.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Algorithms\" />
-    <Folder Include="DataStructures\" />
     <Folder Include="Models\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
