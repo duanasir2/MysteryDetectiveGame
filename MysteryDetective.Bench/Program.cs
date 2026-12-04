@@ -192,6 +192,25 @@ namespace MysteryDetective.Bench
 
             Console.WriteLine("Remaining Interactions: " +
                 interactionQueue.Count);
+            // STEP 14: INTERVAL CHECKER TESTING
+
+            IntervalChecker checker = new IntervalChecker();
+
+            bool result1 = checker.HasOverlap(
+                "10:00", "11:00",
+                "10:30", "11:30"
+            );
+
+            bool result2 = checker.HasOverlap(
+                "10:00", "11:00",
+                "11:00", "12:00"
+            );
+
+            Console.WriteLine();
+            Console.WriteLine("INTERVAL CHECKER - SCHEDULE TESTING");
+
+            Console.WriteLine("First Schedule Overlap: " + result1);
+            Console.WriteLine("Second Schedule Overlap: " + result2);
 
             Console.ReadKey();
         }
