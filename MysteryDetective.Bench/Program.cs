@@ -100,6 +100,31 @@ namespace MysteryDetective.Bench
                     item.Key + " = " + item.Value);
             }
 
+            // STEP 10: MAX HEAP TESTING
+
+            MaxHeap suspicionHeap = new MaxHeap();
+
+            suspicionHeap.Insert(45);
+            suspicionHeap.Insert(80);
+            suspicionHeap.Insert(30);
+            suspicionHeap.Insert(95);
+            suspicionHeap.Insert(60);
+
+            Console.WriteLine();
+            Console.WriteLine("MAX HEAP - SUSPECT RANKING");
+
+            Console.WriteLine("Highest Suspicion Score: "
+                + suspicionHeap.GetMax());
+
+            Console.WriteLine();
+            Console.WriteLine("Scores in Descending Order:");
+
+            while (suspicionHeap.Count > 0)
+            {
+                Console.WriteLine(suspicionHeap.ExtractMax());
+            }
+
+
             Console.ReadKey();
         }
     }
