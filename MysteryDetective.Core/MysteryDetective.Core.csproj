@@ -46,6 +46,7 @@
     <Compile Include="Algorithms\Dijkstra.cs" />
     <Compile Include="Class1.cs" />
     <Compile Include="DataStructures\Graph.cs" />
+    <Compile Include="DataStructures\MaxHeap.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

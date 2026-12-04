@@ -70,6 +70,36 @@ namespace MysteryDetective.Bench
                 Console.WriteLine(room);
             }
 
+            // STEP 8: DFS ALGORITHM
+            DFS dfs = new DFS();
+
+            List<string> dfsResult =
+                dfs.Traverse(mansion, "R01");
+
+            Console.WriteLine();
+            Console.WriteLine("DFS Exploration Order:");
+
+            foreach (string room in dfsResult)
+            {
+                Console.WriteLine(room);
+            }
+
+            // STEP 9: DIJKSTRA ALGORITHM
+
+            Dijkstra dijkstra = new Dijkstra();
+
+            Dictionary<string, int> shortestDistances =
+                dijkstra.FindShortestPaths(mansion, "R01");
+
+            Console.WriteLine();
+            Console.WriteLine("DIJKSTRA SHORTEST PATHS:");
+
+            foreach (KeyValuePair<string, int> item in shortestDistances)
+            {
+                Console.WriteLine(
+                    item.Key + " = " + item.Value);
+            }
+
             Console.ReadKey();
         }
     }
