@@ -172,6 +172,27 @@ namespace MysteryDetective.Bench
             Console.WriteLine("Remaining Actions: " +
                 actionHistory.Count);
 
+            // STEP 13: QUEUE TESTING
+
+            MyQueue interactionQueue = new MyQueue();
+
+            // Add interactions
+            interactionQueue.Enqueue("Talk to Butler");
+            interactionQueue.Enqueue("Inspect Library");
+            interactionQueue.Enqueue("Collect Evidence");
+
+            Console.WriteLine();
+            Console.WriteLine("QUEUE - INTERACTION SYSTEM");
+
+            Console.WriteLine("Next Interaction: " +
+                interactionQueue.Peek());
+
+            Console.WriteLine("Processing: " +
+                interactionQueue.Dequeue());
+
+            Console.WriteLine("Remaining Interactions: " +
+                interactionQueue.Count);
+
             Console.ReadKey();
         }
     }
