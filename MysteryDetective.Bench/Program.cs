@@ -1,6 +1,8 @@
 ﻿
-using System;
+using MysteryDetective.Core.Algorithms;
 using MysteryDetective.Core.DataStructures;
+using System;
+using System.Collections.Generic;
 
 namespace MysteryDetective.Bench
 {
@@ -55,6 +57,18 @@ namespace MysteryDetective.Bench
 
             Console.WriteLine("Does R10 exist? " +
                 mansion.ContainsVertex("R10"));
+
+            BFS bfs = new BFS();
+
+            List<string> result = bfs.Traverse(mansion, "R01");
+
+            Console.WriteLine();
+            Console.WriteLine("BFS Exploration Order:");
+
+            foreach (string room in result)
+            {
+                Console.WriteLine(room);
+            }
 
             Console.ReadKey();
         }
