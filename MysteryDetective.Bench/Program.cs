@@ -124,6 +124,32 @@ namespace MysteryDetective.Bench
                 Console.WriteLine(suspicionHeap.ExtractMax());
             }
 
+            // STEP 11: TRIE TESTING
+
+            Trie clueTrie = new Trie();
+
+            // Add clues
+            clueTrie.Insert("Broken Glass");
+            clueTrie.Insert("Burnt Letter");
+            clueTrie.Insert("Blood Stain");
+            clueTrie.Insert("Secret Key");
+            clueTrie.Insert("Silver Ring");
+
+            // Search clues using prefix
+            List<string> searchResults =
+                clueTrie.SearchByPrefix("Br");
+
+            Console.WriteLine();
+            Console.WriteLine("TRIE - CLUE SEARCH");
+
+            Console.WriteLine("Searching for prefix: Br");
+
+            Console.WriteLine("Matching Clues:");
+
+            foreach (string clue in searchResults)
+            {
+                Console.WriteLine(clue);
+            }
 
             Console.ReadKey();
         }
