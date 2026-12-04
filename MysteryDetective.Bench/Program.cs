@@ -151,6 +151,27 @@ namespace MysteryDetective.Bench
                 Console.WriteLine(clue);
             }
 
+            // STEP 12: STACK TESTING
+
+            MyStack actionHistory = new MyStack();
+
+            // Add detective actions
+            actionHistory.Push("Entered Library");
+            actionHistory.Push("Opened Drawer");
+            actionHistory.Push("Collected Key");
+
+            Console.WriteLine();
+            Console.WriteLine("STACK - ACTION HISTORY");
+
+            Console.WriteLine("Latest Action: " +
+                actionHistory.Peek());
+
+            Console.WriteLine("Undo Action: " +
+                actionHistory.Pop());
+
+            Console.WriteLine("Remaining Actions: " +
+                actionHistory.Count);
+
             Console.ReadKey();
         }
     }
