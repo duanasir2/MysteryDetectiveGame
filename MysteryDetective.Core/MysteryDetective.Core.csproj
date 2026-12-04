@@ -47,6 +47,7 @@
     <Compile Include="Class1.cs" />
     <Compile Include="DataStructures\Graph.cs" />
     <Compile Include="DataStructures\MaxHeap.cs" />
+    <Compile Include="DataStructures\MyQueue.cs" />
     <Compile Include="DataStructures\MyStack.cs" />
     <Compile Include="DataStructures\Trie.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
