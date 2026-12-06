@@ -1,8 +1,7 @@
 ﻿using MysteryDetective.Core.DataStructures;
 using MysteryDetective.Core.Models;
-using MysteryDetective.Engine.Managers;
 using System;
-using System.Collections.Generic;
+
 namespace MysteryDetective.Engine.Managers
 {
     public class GameSession
@@ -10,9 +9,9 @@ namespace MysteryDetective.Engine.Managers
         public PlayerState Player { get; private set; }
         public CaseData CurrentCase { get; private set; }
         public Graph MansionGraph { get; private set; }
+        public ClueManager Clues { get; private set; }
 
         private MyStack movementHistory;
-        private HashSet<string> collectedClueIds;
 
         public GameSession(
             CaseData currentCase,
@@ -33,8 +32,9 @@ namespace MysteryDetective.Engine.Managers
 
             Player = new PlayerState(startingRoomId);
 
+            Clues = new ClueManager(currentCase);
+
             movementHistory = new MyStack();
-            collectedClueIds = new HashSet<string>();
         }
 
         // Move player to a connected room
@@ -84,31 +84,20 @@ namespace MysteryDetective.Engine.Managers
             return true;
         }
 
-        // Collect a clue from the current room
+        // Collect clue through ClueManager
         public bool CollectClue(string clueId)
         {
-            if (string.IsNullOrWhiteSpace(clueId))
-                return false;
+            bool result = Clues.CollectClue(
+                clueId,
+                Player.CurrentRoomId
+            );
 
-            foreach (var clue in CurrentCase.Clues)
+            if (result)
             {
-                if (clue.Id == clueId)
-                {
-                    if (clue.FoundAt != Player.CurrentRoomId)
-                        return false;
-
-                    if (collectedClueIds.Contains(clueId))
-                        return false;
-
-                    collectedClueIds.Add(clueId);
-
-                    Player.CollectClue();
-
-                    return true;
-                }
+                Player.CollectClue();
             }
 
-            return false;
+            return result;
         }
     }
 }

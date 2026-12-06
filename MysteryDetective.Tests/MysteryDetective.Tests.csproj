@@ -109,6 +109,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CaseProgressionTests.cs" />
     <Compile Include="Class1.cs" />
     <Compile Include="ClueManagerTests.cs" />
     <Compile Include="DSATests.cs" />
