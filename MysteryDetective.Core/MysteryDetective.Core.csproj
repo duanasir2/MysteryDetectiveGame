@@ -44,6 +44,7 @@
     <Compile Include="Algorithms\BFS.cs" />
     <Compile Include="Algorithms\DFS.cs" />
     <Compile Include="Algorithms\Dijkstra.cs" />
+    <Compile Include="Algorithms\IntervalChecker.cs" />
     <Compile Include="Class1.cs" />
     <Compile Include="DataStructures\Graph.cs" />
     <Compile Include="DataStructures\MaxHeap.cs" />
