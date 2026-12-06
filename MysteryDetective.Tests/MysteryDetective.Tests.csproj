@@ -111,6 +111,8 @@
   <ItemGroup>
     <Compile Include="Class1.cs" />
     <Compile Include="DSATests.cs" />
+    <Compile Include="GameSessionTests.cs" />
+    <Compile Include="LoaderTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -1,6 +1,8 @@
-﻿
+﻿using System.IO;
+using MysteryDetective.Core.Services;
 using MysteryDetective.Core.Algorithms;
 using MysteryDetective.Core.DataStructures;
+using MysteryDetective.Core.Models;
 using System;
 using System.Collections.Generic;
 
@@ -211,6 +213,100 @@ namespace MysteryDetective.Bench
 
             Console.WriteLine("First Schedule Overlap: " + result1);
             Console.WriteLine("Second Schedule Overlap: " + result2);
+
+            // STEP 15: MANSION JSON LOADER TESTING
+
+            string mansionPath = Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "mansion.json"
+            );
+
+            MansionLoader mansionLoader = new MansionLoader();
+
+            Graph loadedGraph = mansionLoader.LoadGraph(mansionPath);
+
+            Console.WriteLine();
+            Console.WriteLine("MANSION JSON LOADER TESTING");
+
+            Console.WriteLine("Total Rooms: " +
+                loadedGraph.GetVertexCount());
+
+            int totalConnections = 0;
+
+            List<string> loadedRooms = loadedGraph.GetVertices();
+
+            foreach (string room in loadedRooms)
+            {
+                Console.WriteLine(
+                    room + " Connections: " +
+                    loadedGraph.GetNeighbours(room).Count
+                );
+
+                totalConnections +=
+                    loadedGraph.GetNeighbours(room).Count;
+            }
+
+            Console.WriteLine(
+                "Total Unique Connections: " +
+                (totalConnections / 2)
+            );
+
+            // Test BFS using loaded graph
+            BFS mansionBfs = new BFS();
+
+            List<string> mansionTraversal =
+                mansionBfs.Traverse(loadedGraph, "R01");
+
+            Console.WriteLine();
+            Console.WriteLine("MANSION BFS TRAVERSAL");
+
+            foreach (string room in mansionTraversal)
+            {
+                Console.WriteLine(room);
+            }
+
+            // STEP 16: CASE JSON LOADER TESTING
+
+            string casePath = Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "case.json"
+            );
+
+            CaseLoader caseLoader = new CaseLoader();
+
+            CaseData loadedCase = caseLoader.LoadCase(
+                casePath,
+                loadedGraph
+            );
+
+            Console.WriteLine();
+            Console.WriteLine("CASE JSON LOADER TESTING");
+
+            Console.WriteLine("Case ID: " + loadedCase.CaseId);
+            Console.WriteLine("Case Title: " + loadedCase.Title);
+
+            Console.WriteLine();
+            Console.WriteLine("TOTAL SUSPECTS: " +
+                loadedCase.Suspects.Count);
+
+            foreach (SuspectData suspect in loadedCase.Suspects)
+            {
+                Console.WriteLine(
+                    suspect.Id + " - " + suspect.Name
+                );
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("TOTAL CLUES: " +
+                loadedCase.Clues.Count);
+
+            foreach (ClueData clue in loadedCase.Clues)
+            {
+                Console.WriteLine(
+                    clue.Id + " - " + clue.Name +
+                    " | Room: " + clue.FoundAt
+                );
+            }
 
             Console.ReadKey();
         }
