@@ -114,6 +114,7 @@
     <Compile Include="GameSessionTests.cs" />
     <Compile Include="LoaderTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SuspectManagerTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\MysteryDetective.Core\MysteryDetective.Core.csproj">
