@@ -18,6 +18,29 @@ namespace MysteryDetective.Engine.Managers
             Clues = new ClueManager(currentCase);
         }
 
+        public InvestigationManager(
+            CaseData currentCase,
+            ClueManager clueManager)
+        {
+            if (currentCase == null)
+                throw new ArgumentNullException("currentCase");
+
+            if (clueManager == null)
+                throw new ArgumentNullException("clueManager");
+
+            Suspects = new SuspectManager(currentCase);
+            Clues = clueManager;
+        }
+
+        public InvestigationManager(GameSession gameSession)
+        {
+            if (gameSession == null)
+                throw new ArgumentNullException("gameSession");
+
+            Suspects = new SuspectManager(gameSession.CurrentCase);
+            Clues = gameSession.Clues;
+        }
+
         public int GetTotalSuspects()
         {
             return Suspects.GetAllSuspects().Count;
@@ -30,11 +53,8 @@ namespace MysteryDetective.Engine.Managers
 
         public bool IsInvestigationComplete()
         {
-            return Suspects.GetInterrogatedCount() ==
-                       GetTotalSuspects()
-                   &&
-                   Clues.GetCollectedCount() ==
-                       GetTotalClues();
+            return Suspects.GetInterrogatedCount() == GetTotalSuspects()
+                && Clues.GetCollectedCount() == GetTotalClues();
         }
     }
 }

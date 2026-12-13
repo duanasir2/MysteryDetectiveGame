@@ -1,8 +1,8 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-
 using MysteryDetective.Core.DataStructures;
 using MysteryDetective.Core.Models;
 using MysteryDetective.Engine.Managers;
+using System.Collections.Generic;
 
 namespace MysteryDetective.Tests
 {
@@ -11,6 +11,7 @@ namespace MysteryDetective.Tests
     {
         private GameSession CreateGame()
         {
+            // Create mansion graph
             Graph graph = new Graph();
 
             graph.AddVertex("R01");
@@ -20,29 +21,37 @@ namespace MysteryDetective.Tests
             graph.AddEdge("R01", "R02", 2);
             graph.AddEdge("R02", "R03", 3);
 
-            CaseData testCase = new CaseData();
+            // Create case data
+            CaseData currentCase = new CaseData();
 
-            testCase.CaseId = "CASE001";
-            testCase.Title = "Test Case";
-            testCase.Description = "Testing game session";
+            currentCase.CaseId = "CASE001";
+            currentCase.Title = "Test Case";
+            currentCase.Description = "Testing game session";
 
-            testCase.Suspects = new System.Collections.Generic.List<SuspectData>();
+            currentCase.Suspects = new List<SuspectData>();
 
-            testCase.Clues = new System.Collections.Generic.List<ClueData>();
+            currentCase.Clues = new List<ClueData>();
 
-            testCase.Clues.Add(new ClueData
+            currentCase.Clues.Add(new ClueData
             {
                 Id = "C01",
                 Name = "Broken Glass",
-                Description = "Glass found in the room",
+                Description = "A piece of broken glass",
                 FoundAt = "R02"
             });
 
-            return new GameSession(testCase, graph, "R01");
+            // Create game session
+            GameSession game = new GameSession(
+                currentCase,
+                graph,
+                "R01"
+            );
+
+            return game;
         }
 
         [TestMethod]
-        public void Player_ShouldMoveToConnectedRoom()
+        public void MovePlayer_ValidRoom_ReturnsTrue()
         {
             GameSession game = CreateGame();
 
@@ -53,7 +62,7 @@ namespace MysteryDetective.Tests
         }
 
         [TestMethod]
-        public void Player_ShouldNotMoveToDisconnectedRoom()
+        public void MovePlayer_InvalidRoom_ReturnsFalse()
         {
             GameSession game = CreateGame();
 
@@ -64,7 +73,7 @@ namespace MysteryDetective.Tests
         }
 
         [TestMethod]
-        public void Player_ShouldUndoMovement()
+        public void UndoMove_ReturnsToPreviousRoom()
         {
             GameSession game = CreateGame();
 
@@ -77,7 +86,7 @@ namespace MysteryDetective.Tests
         }
 
         [TestMethod]
-        public void Player_ShouldCollectClueInCorrectRoom()
+        public void CollectClue_CorrectRoom_ReturnsTrue()
         {
             GameSession game = CreateGame();
 
@@ -90,7 +99,7 @@ namespace MysteryDetective.Tests
         }
 
         [TestMethod]
-        public void Player_ShouldNotCollectSameClueTwice()
+        public void CollectClue_DuplicateClue_ReturnsFalse()
         {
             GameSession game = CreateGame();
 

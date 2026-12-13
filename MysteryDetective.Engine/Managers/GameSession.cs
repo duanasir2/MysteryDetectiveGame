@@ -1,6 +1,6 @@
-﻿using MysteryDetective.Core.DataStructures;
+﻿using System;
+using MysteryDetective.Core.DataStructures;
 using MysteryDetective.Core.Models;
-using System;
 
 namespace MysteryDetective.Engine.Managers
 {
@@ -9,7 +9,10 @@ namespace MysteryDetective.Engine.Managers
         public PlayerState Player { get; private set; }
         public CaseData CurrentCase { get; private set; }
         public Graph MansionGraph { get; private set; }
+
         public ClueManager Clues { get; private set; }
+        public InvestigationManager Investigation { get; private set; }
+        public CaseProgressionManager Progression { get; private set; }
 
         private MyStack movementHistory;
 
@@ -32,12 +35,19 @@ namespace MysteryDetective.Engine.Managers
 
             Player = new PlayerState(startingRoomId);
 
+            movementHistory = new MyStack();
+
             Clues = new ClueManager(currentCase);
 
-            movementHistory = new MyStack();
+            Investigation = new InvestigationManager(
+                currentCase, Clues
+            );
+
+            Progression = new CaseProgressionManager(
+                Investigation
+            );
         }
 
-        // Move player to a connected room
         public bool MovePlayer(string destinationRoomId)
         {
             if (string.IsNullOrWhiteSpace(destinationRoomId))
@@ -65,13 +75,11 @@ namespace MysteryDetective.Engine.Managers
                 return false;
 
             movementHistory.Push(Player.CurrentRoomId);
-
             Player.MoveTo(destinationRoomId);
 
             return true;
         }
 
-        // Undo previous movement
         public bool UndoMove()
         {
             if (movementHistory.IsEmpty())
@@ -83,8 +91,18 @@ namespace MysteryDetective.Engine.Managers
 
             return true;
         }
+        public bool InterrogateSuspect(string suspectId)
+        {
+            var suspect = Investigation.Suspects.InterrogateSuspect(suspectId);
 
-        // Collect clue through ClueManager
+            if (suspect == null)
+                return false;
+
+            Progression.CheckProgress();
+
+            return true;
+        }
+
         public bool CollectClue(string clueId)
         {
             bool result = Clues.CollectClue(
@@ -95,6 +113,7 @@ namespace MysteryDetective.Engine.Managers
             if (result)
             {
                 Player.CollectClue();
+                Progression.CheckProgress();
             }
 
             return result;

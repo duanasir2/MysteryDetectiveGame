@@ -109,14 +109,14 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="CaseProgressionTests.cs" />
+    <Compile Include="EngineTests\CaseProgressionTests.cs" />
     <Compile Include="Class1.cs" />
-    <Compile Include="ClueManagerTests.cs" />
-    <Compile Include="DSATests.cs" />
-    <Compile Include="GameSessionTests.cs" />
-    <Compile Include="LoaderTests.cs" />
+    <Compile Include="EngineTests\ClueManagerTests.cs" />
+    <Compile Include="DataStructureTests\DSATests.cs" />
+    <Compile Include="EngineTests\GameSessionTests.cs" />
+    <Compile Include="EngineTests\LoaderTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="SuspectManagerTests.cs" />
+    <Compile Include="EngineTests\SuspectManagerTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\MysteryDetective.Core\MysteryDetective.Core.csproj">
@@ -130,8 +130,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="AlgorithmTests\" />
-    <Folder Include="DataStructureTests\" />
-    <Folder Include="EngineTests\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
