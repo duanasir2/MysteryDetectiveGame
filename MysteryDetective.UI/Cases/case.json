@@ -1,0 +1,65 @@
+﻿{
+  "caseId": "CASE001",
+  "title": "The Mystery of the Missing Diamond",
+  "description": "A valuable diamond has disappeared from the mansion. Investigate the rooms, collect clues and identify the responsible suspect.",
+  "suspects": [
+    {
+      "id": "S01",
+      "name": "Mr. Butler",
+      "description": "The mansion's head butler. He has access to most rooms."
+    },
+    {
+      "id": "S02",
+      "name": "Lady Victoria",
+      "description": "A mansion guest who was near the dining room."
+    },
+    {
+      "id": "S03",
+      "name": "Professor Henry",
+      "description": "A researcher who was seen near the library."
+    },
+    {
+      "id": "S04",
+      "name": "Miss Clara",
+      "description": "A family member who knows the mansion very well."
+    }
+  ],
+  "clues": [
+    {
+      "id": "C01",
+      "name": "Broken Glass",
+      "description": "Small pieces of glass were found near the entrance.",
+      "foundAt": "R01"
+    },
+    {
+      "id": "C02",
+      "name": "Burnt Letter",
+      "description": "A partially burnt letter was discovered in the fireplace area.",
+      "foundAt": "R02"
+    },
+    {
+      "id": "C03",
+      "name": "Silver Key",
+      "description": "A silver key was found inside the kitchen.",
+      "foundAt": "R03"
+    },
+    {
+      "id": "C04",
+      "name": "Old Photograph",
+      "description": "An old photograph was discovered between library books.",
+      "foundAt": "R04"
+    },
+    {
+      "id": "C05",
+      "name": "Unusual Receipt",
+      "description": "A receipt was found near the dining table.",
+      "foundAt": "R05"
+    },
+    {
+      "id": "C06",
+      "name": "Hidden Note",
+      "description": "A hidden note was discovered inside the study.",
+      "foundAt": "R06"
+    }
+  ]
+}
